@@ -1,0 +1,123 @@
+/* Guidance stays beside the letter; the chest caption stays below its artwork. */
+.chest-next-step[hidden], .envelope-action-bar [hidden] { display: none; }
+.chest-next-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 1px solid #b38b59;
+  border-radius: 10px;
+  background: #21150eef;
+  box-shadow: 0 6px 24px #0005;
+  color: #f7ede0;
+}
+.chest-next-step p { margin: 0; font: 14px/1.5 var(--font-sans); }
+.btn-open-chest { min-height: 44px; cursor: pointer; white-space: normal; text-align: center; }
+.btn-open-chest:focus-visible { outline: 3px solid #e2ba7d; outline-offset: 4px; }
+.btn-open-chest:disabled { cursor: wait; transform: none; }
+.chest-loading-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 2px solid #eedcc650;
+  border-top-color: #eedcc6;
+  border-radius: 50%;
+  animation: chestLoading .7s linear infinite;
+}
+[aria-busy="true"] .chest-loading-spinner { display: inline-block; }
+@keyframes chestLoading { to { transform: rotate(360deg); } }
+
+.page-surat .chest-container {
+  --room-chest-width: clamp(180px, 20vw, 240px);
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(280px, calc(100vw - 32px));
+}
+.page-surat .chest-container:hover { transform: translateX(-50%); }
+.room-chest-art {
+  position: relative;
+  display: block;
+  width: var(--room-chest-width);
+  height: calc(var(--room-chest-width) * .55);
+  overflow: hidden;
+}
+.room-chest-art .chest-image { position: absolute; top: calc(var(--room-chest-width) * -.175); }
+.page-surat .chest-tooltip {
+  position: static;
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  font: 12px/1.4 var(--font-sans);
+  opacity: 1;
+  transform: none;
+}
+.page-surat .chest-tooltip::after { display: none; }
+.page-surat .chest-container:hover .chest-tooltip,
+.page-surat .chest-container:focus-visible .chest-tooltip { transform: none; }
+.page-surat .chest-container[aria-busy="true"] .chest-tooltip::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border: 2px solid #eedcc650;
+  border-top-color: #eedcc6;
+  border-radius: 50%;
+  animation: chestLoading .7s linear infinite;
+}
+.page-surat .envelope-center-wrapper {
+  position: absolute;
+  inset: max(100px, 12dvh) 0 200px;
+  width: 100%;
+  margin: 0;
+  gap: 4px;
+  padding: 0 16px;
+  animation: none;
+}
+.page-surat .envelope-image { max-height: max(100px, calc(100dvh - 390px)); object-fit: contain; }
+.page-surat .envelope-action-bar { margin-top: 0; padding: 0; }
+.page-surat .action-subtext { font-size: clamp(14px, 1.6vw, 17px); }
+
+@media (max-width: 768px), (max-height: 500px) and (orientation: landscape) {
+  .page-surat .envelope-center-wrapper { top: 116px; bottom: 174px; }
+  .page-surat .envelope-image { width: min(300px, 75vw); max-height: max(90px, calc(100dvh - 430px)); }
+  .chest-next-step { gap: 8px; padding: 10px 12px; }
+  .chest-next-step p { font-size: 14px; }
+  .chest-next-step .btn-open-chest { width: 100%; padding: 10px 12px; font-size: 14px; }
+  .page-surat .chest-container { --room-chest-width: 180px; width: min(240px, calc(100vw - 32px)); }
+  .page-surat .chest-tooltip { font-size: 12px; }
+  .page-surat .institution-logo--room { bottom: 60px; width: clamp(64px, 18vw, 100px); }
+  .page-surat .toast-message { bottom: auto; top: 76px; max-width: calc(100vw - 24px); font-size: 13px; padding: 10px 12px; }
+  .letter-action-area.letter-actions > button { font-size: 14px; }
+  #prototypeGallery .gallery-pagination button { width: 32px; height: 44px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .page-surat .envelope-center-wrapper {
+    top: 76px;
+    bottom: 112px;
+    flex-direction: row;
+    gap: 12px;
+  }
+  .page-surat .envelope-image { width: min(180px, 28vw); max-height: max(90px, calc(100dvh - 190px)); }
+  .page-surat .envelope-action-bar { width: min(320px, 52vw); }
+  .chest-next-step { width: 100%; padding: 8px 12px; gap: 6px; }
+  .chest-next-step p { font-size: 13px; }
+  .page-surat .chest-container { --room-chest-width: 110px; }
+  .page-surat .institution-logo--room { bottom: 12px; }
+  .page-surat .toast-message { top: auto; bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chest-loading-spinner, .page-surat .chest-tooltip::before { animation: none !important; }
+}
